@@ -1,7 +1,8 @@
 /* theme.js — the palette system.
  *
  * Hover a card to preview the whole app in that palette, click to keep it, or
- * open its description page to read where it comes from. Built-in palettes are
+ * open its description page to read where it comes from. The built-in set is
+ * Quizzz's, grouped into collections with a filter row above the grid. Built-in palettes are
  * `data-theme` attributes selecting a block in themes.css; a palette the user
  * made sets the same seven tokens inline instead. Either way nothing else in
  * the app knows the difference — every other colour is derived from those
@@ -12,10 +13,12 @@
 
   var U = window.U, Store = window.Store;
   var LIST = window.PALETTES || [];
+  var GROUPS = window.PALETTE_GROUPS || [];
   var TOKENS = ['--p-bg', '--p-ink', '--p-a', '--p-b', '--p-c', '--p-d', '--p-e'];
 
   var chosen = 'warm';
   var editing = null;      // the custom palette open in the editor, if any
+  var group = 'all';       // the collection the built-in grid is filtered to
 
   function T(k, v) { return window.T(k, v); }
 
@@ -26,10 +29,23 @@
     return null;
   }
 
+  /** A built-in's name in the reader's language: Chinese readers get its Chinese name. */
+  function nameOf(b) {
+    var lang = window.I18n ? window.I18n.current() : 'en';
+    if (lang === 'zh-Hans' && b.zh) return b.zh;
+    if (lang === 'zh-Hant' && b.zht) return b.zht;
+    return b.name;
+  }
+
+  function shape(b, i) {
+    return { id: b.id, name: nameOf(b), bg: b.bg, ink: b.ink, cats: b.cats, dark: !!b.dark,
+             g: b.g, src: b.src, index: i, own: false };
+  }
+
   /** Built-in or custom, in one shape: { id, name, bg, ink, cats, own }. */
   function byId(id) {
     var b = builtin(id);
-    if (b) return { id: b.id, name: b.name, bg: b.bg, ink: b.ink, cats: b.cats, own: false };
+    if (b) return shape(b, LIST.indexOf(b));
     var c = Store.palettes ? Store.palette(id) : null;
     if (c) return { id: c.id, name: c.name, bg: c.bg, ink: c.ink, cats: c.cats, own: true };
     return null;
@@ -39,18 +55,19 @@
     var own = (Store.palettes ? Store.palettes() : []).map(function (c) {
       return { id: c.id, name: c.name, bg: c.bg, ink: c.ink, cats: c.cats, own: true };
     });
-    return { builtin: LIST, own: own };
+    return { builtin: LIST.map(shape), own: own };
   }
 
   /* ---------------- applying ---------------- */
 
   /**
-   * Tell the stylesheet which way the derived surfaces should step. The
-   * threshold sits below every built-in paper (the darkest, And Quiet Flows
-   * the Don, is 0.196) so only a genuinely dark custom palette flips.
+   * Tell the stylesheet which way the derived surfaces should step. A built-in
+   * palette says whether its paper is dark (fifty of them are); a custom one is
+   * dark below 0.15 paper luminance.
    */
-  function markPaper(bg) {
-    if (bg && U.luminance(bg) < 0.15) document.documentElement.setAttribute('data-paper', 'dark');
+  function markPaper(bg, dark) {
+    if (dark === undefined) dark = !!bg && U.luminance(bg) < 0.15;
+    if (dark) document.documentElement.setAttribute('data-paper', 'dark');
     else document.documentElement.removeAttribute('data-paper');
   }
 
@@ -58,7 +75,7 @@
     var p = byId(id);
     var style = document.documentElement.style;
     TOKENS.forEach(function (t) { style.removeProperty(t); });
-    markPaper(p ? p.bg : null);
+    markPaper(p ? p.bg : null, p && !p.own ? p.dark : undefined);
 
     if (p && p.own) {
       // Keep a real theme underneath so anything not overridden still resolves,
@@ -138,9 +155,38 @@
     '</div>';
   }
 
+  function groupName(g) { return T('pal.g.' + g); }
+
+  /** The collection row: All, then one button per collection with its count. */
+  function filterRow(list) {
+    function btn(g, label, n) {
+      return '<button type="button" data-pgroup="' + U.esc(g) + '" aria-pressed="' + (g === group) + '">' +
+        U.esc(label) + ' <span class="num">' + n + '</span></button>';
+    }
+    return '<div class="pfilter" role="toolbar" aria-label="' + U.esc(T('pal.group')) + '">' +
+      btn('all', T('pal.all'), list.length) +
+      GROUPS.map(function (g) {
+        var n = list.filter(function (p) { return p.g === g; }).length;
+        return n ? btn(g, groupName(g), n) : '';
+      }).join('') +
+    '</div>';
+  }
+
+  /** The built-in grid: one titled block per collection, or the one collection picked. */
+  function builtinGrids(list) {
+    var shown = group === 'all' ? GROUPS : [group];
+    return shown.map(function (g) {
+      var mine = list.filter(function (p) { return p.g === g; });
+      if (!mine.length) return '';
+      return '<h5 class="pgroup__title">' + U.esc(groupName(g)) + ' <span class="num">' + mine.length + '</span></h5>' +
+        '<div class="pgrid">' + mine.map(function (p) { return card(p, p.index); }).join('') + '</div>';
+    }).join('');
+  }
+
   function render() {
     var sets = all();
     var made = sets.own.map(function (p) { return card(p, null); }).join('');
+    if (group !== 'all' && GROUPS.indexOf(group) < 0) group = 'all';
 
     return '<div class="pad">' +
       '<section class="panel">' +
@@ -161,9 +207,8 @@
         '</div>' +
 
         '<h4 class="eyebrow" style="margin-bottom:10px">' + U.esc(T('pal.builtin')) + '</h4>' +
-        '<div class="pgrid" id="pgrid">' +
-          sets.builtin.map(function (p, i) { return card(p, i); }).join('') +
-        '</div>' +
+        filterRow(sets.builtin) +
+        '<div id="pgrid">' + builtinGrids(sets.builtin) + '</div>' +
 
         '<p class="panel__note" style="margin-top:16px">' + U.esc(T('pal.source')) + '</p>' +
       '</section>' +
@@ -188,7 +233,7 @@
     var p = byId(id);
     if (!p) return;
     var note = window.paletteNote ? window.paletteNote(p.id) : '';
-    var idx = LIST.map(function (x) { return x.id; }).indexOf(p.id);
+    var idx = p.own ? -1 : p.index;
 
     // Each of the five hues is some category's colour, so name that category
     // rather than printing "Category colours 3".
@@ -207,7 +252,8 @@
 
     window.App.openSheet(
       p.name,
-      (idx >= 0 ? '<p class="eyebrow" style="margin-bottom:10px">' + T('pal.builtin') + ' · ' + U.pad2(idx) + '</p>' : '') +
+      (idx >= 0 ? '<p class="eyebrow" style="margin-bottom:10px">' + U.esc(groupName(p.g)) + ' · ' + U.pad2(idx) +
+        (p.src ? ' · ' + U.esc(p.src) : '') + '</p>' : '') +
       '<div class="pstrip" aria-hidden="true">' +
         [p.bg].concat(p.cats).concat([p.ink]).map(function (c) {
           return '<i style="background:' + U.esc(c) + '"></i>';
@@ -402,6 +448,14 @@
 
   /* ---------------- wiring ---------------- */
 
+  /** Re-render without losing the reader's place in a long grid. */
+  function rerender() {
+    var v = U.$('#view'), top = v ? v.scrollTop : 0;
+    window.App.render();
+    v = U.$('#view');
+    if (v) v.scrollTop = top;
+  }
+
   function bind(root) {
     var grids = U.$$('.pgrid', root);
 
@@ -424,7 +478,7 @@
 
     U.on(root, 'click', '.pcard[data-pal]', function (e, card) {
       select(card.dataset.pal);
-      window.App.render();
+      rerender();
       window.App.toast(T('msg.palette', { name: byId(chosen).name }));
     });
 
@@ -435,6 +489,11 @@
     });
 
     U.on(root, 'click', '[data-newpal]', function () { openEditor(null); });
+
+    U.on(root, 'click', '[data-pgroup]', function (e, b) {
+      group = b.dataset.pgroup;
+      rerender();
+    });
   }
 
   window.Theme = {

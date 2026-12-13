@@ -8,7 +8,8 @@ for any day, week, month, year or semester.
 
 Runs two ways: as a **native macOS app** with a desktop gadget and a menu-bar
 readout, or as a plain web page with no build step at all. Eight interface
-languages, twenty-five colour palettes, and a typographic plan per script.
+languages, 241 colour palettes in twelve collections, and a typographic plan per
+script.
 
 ---
 
@@ -133,7 +134,8 @@ not read as "−99%".
 **Categories** — the taxonomy above, with lifetime totals on every category,
 item and activity.
 
-**Palette** — 25 colour schemes. Hover to preview the whole app, click to keep.
+**Palette** — 241 colour schemes in twelve collections, with a filter row to
+narrow the grid to one. Hover to preview the whole app, click to keep.
 
 ---
 
@@ -213,8 +215,22 @@ with its `families` (Google Fonts query fragments) and `display` / `body` /
 
 ## Palettes
 
-The 24 palettes from Thomas Shang's Tufte-Style Book Template, plus the original
-warm default, ported from [26-Xi-quizbank](https://github.com/Hatsuyuki017/26-Xi-quizbank).
+The complete palette set of [Quizzz](https://github.com/Hatsuyuki017/Quizzz):
+241 palettes in twelve collections.
+
+| Collection | Palettes | | Collection | Palettes |
+|---|---:|---|---|---:|
+| Originals | 26 | | Film | 21 |
+| Rock albums | 24 | | Classical China | 10 |
+| Anime | 30 | | Traditional Japan | 10 |
+| Classical antiquity | 10 | | Places | 10 |
+| Renaissance | 10 | | Literature | 30 |
+| People | 50 | | Games | 10 |
+
+The Originals are the ledger's first 25 — the 24 palettes from Thomas Shang's
+Tufte-Style Book Template plus the warm default — with every colour unchanged,
+so a saved choice carries over, plus Lamplight, a dark one Quizzz added. Fifty palettes are on dark paper. In Chinese the
+cards show each palette's Chinese name.
 
 Switching one sets a single `data-theme` attribute on `<html>`. Each palette
 declares only seven raw tokens:
@@ -231,18 +247,23 @@ Every other colour — surfaces, hairlines, the heatmap ramp, event fills — is
 derived from those seven in `css/app.css` with `color-mix()`. There are no
 hard-coded hues anywhere else, so a palette can never be half-applied.
 
-To change or add palettes, edit the `RAW` table in `tools/gen_palettes.py` and
-run it; it regenerates both `css/themes.css` and `js/palettes.js`, holding each
-palette's ink to 7:1 contrast on its own paper and each category hue to the 3:1
-non-text floor.
+Palettes are made in Quizzz, not here. `tools/gen_palettes.py` reads a snapshot
+of Quizzz's `js/palettes.js` kept in `tools/palettes/quizzz.json` and regenerates
+both `css/themes.css` and `js/palettes.js`. The colours are taken exactly as
+Quizzz ships them; Quizzz has already balanced each ink and accent against the
+surfaces derived from its paper.
 
 ```sh
-python3 tools/gen_palettes.py    # writes to tools/out/, copy over css/ and js/
+python3 tools/gen_palettes.py                        # rebuild from the snapshot
+python3 tools/gen_palettes.py --refresh ../Quizzz    # take a new snapshot first
 ```
+
+`--refresh` also writes the Traditional Chinese names and notes, using
+`pip install opencc-python-reimplemented`.
 
 Category hues are only ever used as fills and rules, never as text: an event
 block is a pale tint of its category colour with a solid bar down the left and
-ink-coloured text. That is what keeps all 25 schemes legible, including the loud
+ink-coloured text. That is what keeps all 241 schemes legible, including the loud
 ones. Every chart pairs colour with a written label for the same reason.
 
 ### Reading about a palette
@@ -253,11 +274,14 @@ a table of all seven tokens with their hex values and their contrast against the
 paper. The rows are labelled with *your* category names, so the page tells you
 which hue is your Course Work colour rather than "category colour 3".
 
-The descriptions are adapted from the Colour Philosophy and Design Logic notes in
+For the original 25 the descriptions are adapted from the Colour Philosophy and
+Design Logic notes in
 [Thomas Shang's Tufte-Style Book Template](https://github.com/Hatsuyuki017/Thomas-Tufte-Style-Book-Template),
-and are written in all eight interface languages — 200 notes in
-[js/palette-notes.js](js/palette-notes.js). A language with no note for a palette
-falls back to English, so a new palette strictly needs only its English one.
+written in all eight interface languages — 200 notes in
+[js/palette-notes.js](js/palette-notes.js). Every other palette carries the note
+Quizzz wrote for it, in English, Simplified and Traditional Chinese; the page also
+names the palette's collection and source. A language with no note for a palette
+falls back to English.
 
 ### Making your own
 
@@ -271,8 +295,9 @@ built-ins, can be edited or deleted later, and travel in the JSON export.
 Because a palette owns the paper too, **a dark palette gives you a dark app**.
 The derived surfaces normally step from the paper toward white; when the paper's
 luminance drops below 0.15 they step the other way instead, so panels lift off
-the background rather than sinking into it. All 25 built-ins are light — the
-darkest, And Quiet Flows the Don, sits at 0.196 — so nothing shipped changes.
+the background rather than sinking into it. The fifty built-ins on dark paper,
+from Akira to Blade Runner, are marked dark in their metadata and get the same
+treatment.
 
 ---
 
@@ -295,11 +320,12 @@ darkest, And Quiet Flows the Don, sits at 0.196 — so nothing shipped changes.
 index.html        the app
 gadget.html       the desktop gadget
 css/
-  themes.css      25 palettes — 7 raw tokens each
+  themes.css      241 palettes — 7 raw tokens each (generated)
   app.css         the design system, all colours derived
   gadget.css      the panel, on the same tokens
 js/
-  palettes.js     palette metadata for the picker
+  palettes.js     palette names, collections and notes (generated)
+  palette-notes.js  notes for the original 25 in 8 languages
   i18n.js         8 locales, preset names, date & duration formats
   fonts.js        typographic plans per script
   util.js         dates, durations, DOM helpers
@@ -317,6 +343,7 @@ macos/
   make-icon.py    draws the icon with no image libraries
 tools/
   gen_palettes.py regenerates themes.css and palettes.js
+  palettes/quizzz.json  the Quizzz palette snapshot
 ```
 
 Plain scripts loaded in order — no modules, so it works from `file://` too.

@@ -4,7 +4,7 @@
 
    Every colour below is derived from the seven raw palette tokens
    in themes.css (--p-bg, --p-ink, --p-a … --p-e). Nothing here is
-   a hard-coded hue, so all 25 palettes stay coherent.
+   a hard-coded hue, so all 241 palettes stay coherent.
    ============================================================ */
 
 :root {
@@ -62,8 +62,9 @@
 
 /* ---- dark paper ----
    Every surface above lifts the paper most of the way toward white, which is
-   right for all 25 built-in palettes and inverts badly on a dark one. Theme
-   sets data-paper="dark" when the paper's luminance is low, and the surfaces
+   right for a light paper and inverts badly on a dark one. Theme sets
+   data-paper="dark" for the fifty built-ins with dark paper, and for a
+   custom palette whose paper's luminance is low, and the surfaces
    then step *up* from the paper by a little instead. Same tokens, same rules —
    only the direction changes, so a custom dark palette is a first-class
    citizen rather than a broken light one. */
@@ -787,6 +788,18 @@ select:disabled { color: var(--ink-52); background: var(--surface-2);
    palette picker
    ============================================================ */
 
+.pfilter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.pfilter button {
+  border: 1px solid var(--rule-firm); border-radius: 999px; background: none; color: var(--ink-70);
+  padding: 3px 10px; font: inherit; font-size: .76rem; cursor: pointer;
+}
+.pfilter button .num { font-family: var(--mono); font-size: .62rem; color: var(--ink-38); margin-left: 2px; }
+.pfilter button:hover { background: var(--surface-2); color: var(--ink); }
+.pfilter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.pfilter button[aria-pressed="true"] .num { color: inherit; opacity: .7; }
+.pgroup__title { font-size: .8rem; font-weight: 600; margin: 18px 0 10px; color: var(--ink); }
+.pgroup__title:first-child { margin-top: 4px; }
+.pgroup__title .num { font-family: var(--mono); font-size: .62rem; font-weight: 400; color: var(--ink-38); margin-left: 4px; }
 .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(184px, 1fr)); gap: 12px; }
 
 /* Each card carries the palette, an "i" for its description page, and a one
