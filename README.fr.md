@@ -9,8 +9,8 @@ année ou semestre.
 
 Il tourne de deux façons : comme **application macOS native**, avec un widget de
 bureau et un affichage dans la barre des menus, ou comme simple page web sans la
-moindre étape de compilation. Huit langues d’interface, vingt-cinq palettes, et
-un plan typographique par écriture.
+moindre étape de compilation. Huit langues d’interface, 241 palettes en douze
+collections, et un plan typographique par écriture.
 
 ---
 
@@ -142,7 +142,8 @@ donc pas « −99 % ».
 **Catégories** — la taxonomie ci-dessus, avec les totaux cumulés de chaque
 catégorie, élément et activité.
 
-**Palette** — 25 jeux de couleurs. Survolez pour prévisualiser toute l’application,
+**Palette** — 241 jeux de couleurs en douze collections ; une ligne de filtres
+réduit la grille à l’une d’elles. Survolez pour prévisualiser toute l’application,
 cliquez pour garder.
 
 ---
@@ -230,9 +231,22 @@ et ses piles `display` / `body` / `mono`.
 
 ## Palettes
 
-Les 24 palettes du gabarit de livre à la Tufte de Thomas Shang, plus le chaud
-d’origine, portées depuis
-[26-Xi-quizbank](https://github.com/Hatsuyuki017/26-Xi-quizbank).
+Le jeu complet de palettes de [Quizzz](https://github.com/Hatsuyuki017/Quizzz) :
+241 palettes en douze collections.
+
+| Collection | Palettes | | Collection | Palettes |
+|---|---:|---|---|---:|
+| Originales | 26 | | Cinéma | 21 |
+| Albums de rock | 24 | | Chine classique | 10 |
+| Anime | 30 | | Japon traditionnel | 10 |
+| Antiquité classique | 10 | | Lieux | 10 |
+| Renaissance | 10 | | Littérature | 30 |
+| Personnes | 50 | | Jeux | 10 |
+
+Les Originales sont les 25 premières du registre — les 24 palettes du gabarit de
+livre à la Tufte de Thomas Shang et le chaud par défaut — sans une couleur changée,
+si bien qu’un choix enregistré est conservé ; s’y ajoute Lamplight, une palette
+sombre ajoutée par Quizzz. Cinquante palettes sont sur papier sombre.
 
 En changer pose un unique attribut `data-theme` sur `<html>`. Chaque palette ne
 déclare que sept jetons bruts :
@@ -250,18 +264,23 @@ le remplissage des blocs — en dérivent dans `css/app.css` par `color-mix()`. 
 teinte n’est écrite en dur ailleurs, si bien qu’une palette ne peut jamais
 s’appliquer à moitié.
 
-Pour modifier ou ajouter des palettes, éditez la table `RAW` de
-`tools/gen_palettes.py` et exécutez-le ; il régénère `css/themes.css` et
-`js/palettes.js`, en tenant l’encre de chaque palette à 7:1 de contraste sur son
-propre papier et chaque teinte de catégorie au plancher de 3:1 hors texte.
+Les palettes se font dans Quizzz, pas ici. `tools/gen_palettes.py` lit un
+instantané du `js/palettes.js` de Quizzz conservé dans `tools/palettes/quizzz.json`
+et régénère `css/themes.css` et `js/palettes.js`. Les couleurs sont reprises telles
+que Quizzz les publie ; Quizzz a déjà équilibré chaque encre et chaque accent contre
+les surfaces dérivées de son papier.
 
 ```sh
-python3 tools/gen_palettes.py    # écrit dans tools/out/, à recopier dans css/ et js/
+python3 tools/gen_palettes.py                        # reconstruire depuis l’instantané
+python3 tools/gen_palettes.py --refresh ../Quizzz    # reprendre d’abord un instantané
 ```
+
+`--refresh` écrit aussi les noms et notes en chinois traditionnel, avec
+`pip install opencc-python-reimplemented`.
 
 Les teintes de catégorie ne servent jamais que de remplissages et de filets, jamais
 de texte : un bloc est une teinte pâle de sa couleur de catégorie, avec une barre
-pleine à gauche et un texte à l’encre. C’est ce qui garde les 25 jeux lisibles, y
+pleine à gauche et un texte à l’encre. C’est ce qui garde les 241 jeux lisibles, y
 compris les plus bruyants. Chaque graphique associe la couleur à une étiquette
 écrite pour la même raison.
 
@@ -273,12 +292,13 @@ un tableau des sept jetons avec leurs valeurs hexadécimales et leur contraste s
 le papier. Les lignes portent *vos* noms de catégories : la page vous dit donc
 quelle teinte est celle de votre travail de cours, et non « couleur de catégorie 3 ».
 
-Les descriptions sont adaptées des notes « Colour Philosophy » et « Design logic »
+Pour les 25 d’origine, les descriptions sont adaptées des notes « Colour Philosophy » et « Design logic »
 du [gabarit de livre à la Tufte de Thomas Shang](https://github.com/Hatsuyuki017/Thomas-Tufte-Style-Book-Template),
 et sont écrites dans les huit langues d’interface — 200 notes dans
-[js/palette-notes.js](js/palette-notes.js). Une langue sans note pour une palette
-retombe sur l’anglais : une nouvelle palette n’a donc strictement besoin que de la
-sienne en anglais.
+[js/palette-notes.js](js/palette-notes.js). Toutes les autres palettes portent la
+note que Quizzz a écrite pour elles, en anglais, en chinois simplifié et
+traditionnel ; la page indique aussi leur collection et leur source. Une langue sans
+note pour une palette retombe sur l’anglais.
 
 ### Créer la vôtre
 
@@ -293,9 +313,9 @@ celles fournies, restent modifiables ou supprimables, et voyagent dans l’expor
 Comme une palette possède aussi le papier, **une palette sombre donne une
 application sombre**. Les surfaces dérivées vont normalement du papier vers le
 blanc ; lorsque la luminance du papier passe sous 0,15, elles vont dans l’autre
-sens, et les panneaux se détachent du fond au lieu de s’y enfoncer. Les 25 palettes
-fournies sont toutes claires — la plus sombre, Le Don paisible, est à 0,196 — donc
-rien de livré ne change.
+sens, et les panneaux se détachent du fond au lieu de s’y enfoncer. Les cinquante palettes
+fournies sur papier sombre, d’Akira à Blade Runner, sont marquées sombres dans leurs
+données et traitées de la même façon.
 
 ---
 
@@ -318,11 +338,12 @@ rien de livré ne change.
 index.html        l’application
 gadget.html       le widget de bureau
 css/
-  themes.css      25 palettes — 7 jetons bruts chacune
+  themes.css      241 palettes — 7 jetons bruts chacune (générées)
   app.css         le système de design, toutes couleurs dérivées
   gadget.css      le panneau, sur les mêmes jetons
 js/
-  palettes.js     métadonnées de palette pour le sélecteur
+  palettes.js     noms, collections et notes des palettes (généré)
+  palette-notes.js  notes des 25 d’origine en 8 langues
   i18n.js         8 langues, noms des préréglages, formats de date et de durée
   fonts.js        plans typographiques par écriture
   util.js         dates, durées, aides DOM
@@ -340,6 +361,7 @@ macos/
   make-icon.py    dessine l’icône sans aucune bibliothèque d’images
 tools/
   gen_palettes.py régénère themes.css et palettes.js
+  palettes/quizzz.json  l’instantané des palettes de Quizzz
 ```
 
 Des scripts ordinaires chargés dans l’ordre — pas de modules, donc cela fonctionne

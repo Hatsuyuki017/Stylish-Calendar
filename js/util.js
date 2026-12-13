@@ -179,7 +179,7 @@
   /** Normalise anything an <input type="color"> might hand back. */
   function hex(v) {
     var c = rgb(v);
-    return '#' + c.map(function (n) { return pad2(n.toString(16)).slice(-2); }).join('').toUpperCase();
+    return '#' + c.map(function (n) { return ('0' + n.toString(16)).slice(-2); }).join('').toUpperCase();
   }
 
   /** Round to the nearest `step` minutes. */

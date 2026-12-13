@@ -91,8 +91,8 @@ final class SelfTest: NSObject, NSApplicationDelegate, WebHostDelegate {
             self.check("4 typographic scripts", (d["plans"] as? Int ?? 0) == 4, "\(d["plans"] ?? "?")")
             self.check("5 views in the sidebar", (d["views"] as? Int ?? 0) == 5, "\(d["views"] ?? "?")")
             self.check("a view actually rendered", (d["rendered"] as? Int ?? 0) > 500, "\(d["rendered"] ?? "?")")
-            self.check("25 palettes with notes in 8 languages",
-                       (d["palettes"] as? Int ?? 0) == 25 && (d["notes"] as? Int ?? 0) == 8,
+            self.check("241 palettes, the original 25 with notes in 8 languages",
+                       (d["palettes"] as? Int ?? 0) == 241 && (d["notes"] as? Int ?? 0) == 8,
                        "\(d["palettes"] ?? "?") palettes / \(d["notes"] ?? "?") languages")
             self.checkRoundTrip()
         }

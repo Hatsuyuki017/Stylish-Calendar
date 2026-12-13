@@ -73,7 +73,7 @@
     'pal.customIntro': 'Seven colours make a palette: the paper, the ink, and five hues for your categories. Everything else is derived from them.',
     'pal.contrastInk': 'Ink on paper', 'pal.contrastLow': 'too close to the paper to read',
     'pal.contrastOk': 'good', 'pal.untitled': 'My palette',
-    'pal.source': 'Descriptions adapted from the Tufte-Style Book Template.',
+    'pal.source': 'Palettes and notes from Quizzz; the original 25 notes adapted from the Tufte-Style Book Template.',
     'ask.deletePalette': 'Delete the palette “{name}”?', 'msg.paletteSaved': 'Saved “{name}”',
     'ui.hourUnit': 'h', 'ui.skip': 'Skip to content', 'ui.views': 'Views', 'ui.range': 'Range',
     'ui.prevPeriod': 'Previous period', 'ui.nextPeriod': 'Next period',
@@ -162,7 +162,9 @@
     'cat.remove': 'Remove {name}', 'cat.colour': 'Colour {n}',
 
     'pal.title': 'Palette', 'pal.note': '{n} schemes · hover to preview, click to keep',
-    'pal.intro': 'Twenty-four palettes from the Tufte-Style Book Template, plus the original warm default. The whole ledger re-inks itself — including the category colours and the heatmap ramp.',
+    'pal.intro': '241 palettes from Quizzz, in twelve collections: the ledger’s original 25 (the Tufte-Style Book Template plus the warm default), then rock albums, anime, film, literature, classical antiquity, the Renaissance, China, Japan, places, games and people. Fifty of them are on dark paper. The whole ledger re-inks itself — including the category colours and the heatmap ramp.',
+    'pal.all': 'All', 'pal.group': 'Collection',
+    'pal.g.ledger': 'Originals', 'pal.g.rock': 'Rock albums', 'pal.g.anime': 'Anime', 'pal.g.classical': 'Classical antiquity', 'pal.g.renaissance': 'Renaissance', 'pal.g.film': 'Film', 'pal.g.china': 'Classical China', 'pal.g.japan': 'Traditional Japan', 'pal.g.place': 'Places', 'pal.g.book': 'Literature', 'pal.g.game': 'Games', 'pal.g.people': 'People',
 
     'set.title': 'Settings', 'set.language': 'Language',
     'set.languageHint': 'Changes the interface only. Your own category, item and activity names are left as you wrote them.',
@@ -239,7 +241,7 @@
     'pal.customIntro': '七种颜色构成一套配色：纸色、墨色，以及五种分类色。其余所有颜色都由它们推导而来。',
     'pal.contrastInk': '墨色对纸色', 'pal.contrastLow': '与纸色太接近，难以辨读',
     'pal.contrastOk': '良好', 'pal.untitled': '我的配色',
-    'pal.source': '描述改写自 Tufte 风格书籍模板。',
+    'pal.source': '配色与小传来自 Quizzz；原有 25 套的描述改写自 Tufte 风格书籍模板。',
     'ask.deletePalette': '删除配色「{name}」？', 'msg.paletteSaved': '已保存「{name}」',
     'ui.hourUnit': '小时', 'ui.skip': '跳到主要内容', 'ui.views': '视图', 'ui.range': '范围',
     'ui.prevPeriod': '上一段', 'ui.nextPeriod': '下一段',
@@ -328,7 +330,9 @@
     'cat.remove': '移除 {name}', 'cat.colour': '颜色 {n}',
 
     'pal.title': '配色', 'pal.note': '共 {n} 套 · 悬停预览，点击确认',
-    'pal.intro': '来自 Tufte 风格书籍模板的 24 套配色，加上原本的暖色默认方案。整个账簿会随之重新着色 —— 包括分类颜色与热力图色阶。',
+    'pal.intro': '来自 Quizzz 的 241 套配色，分为十二个系列：账簿原有的 25 套（Tufte 风格书籍模板加上暖色默认方案），以及摇滚唱片、日本动画、电影、文学、西方古典、文艺复兴、中国古典、日本传统、地域风情、游戏与人物。其中 50 套是深色纸。整个账簿会随之重新着色 —— 包括分类颜色与热力图色阶。',
+    'pal.all': '全部', 'pal.group': '系列',
+    'pal.g.ledger': '账簿原色', 'pal.g.rock': '摇滚唱片', 'pal.g.anime': '日本动画', 'pal.g.classical': '西方古典', 'pal.g.renaissance': '文艺复兴', 'pal.g.film': '电影', 'pal.g.china': '中国古典', 'pal.g.japan': '日本传统', 'pal.g.place': '地域风情', 'pal.g.book': '文学', 'pal.g.game': '游戏', 'pal.g.people': '人物',
 
     'set.title': '设置', 'set.language': '界面语言',
     'set.languageHint': '仅改变界面语言。你自己写的分类、条目与活动名称保持原样。',
@@ -405,7 +409,7 @@
     'pal.customIntro': '七種顏色構成一套配色：紙色、墨色，以及五種分類色。其餘所有顏色都由它們推導而來。',
     'pal.contrastInk': '墨色對紙色', 'pal.contrastLow': '與紙色太接近，難以辨讀',
     'pal.contrastOk': '良好', 'pal.untitled': '我的配色',
-    'pal.source': '描述改寫自 Tufte 風格書籍範本。',
+    'pal.source': '配色與小傳來自 Quizzz；原有 25 套的描述改寫自 Tufte 風格書籍範本。',
     'ask.deletePalette': '刪除配色「{name}」？', 'msg.paletteSaved': '已儲存「{name}」',
     'ui.hourUnit': '小時', 'ui.skip': '跳至主要內容', 'ui.views': '檢視', 'ui.range': '範圍',
     'ui.prevPeriod': '上一段', 'ui.nextPeriod': '下一段',
@@ -494,7 +498,9 @@
     'cat.remove': '移除 {name}', 'cat.colour': '顏色 {n}',
 
     'pal.title': '配色', 'pal.note': '共 {n} 套 · 停留預覽，點擊確認',
-    'pal.intro': '來自 Tufte 風格書籍範本的 24 套配色，加上原本的暖色預設方案。整個帳簿會隨之重新著色 —— 包括分類顏色與熱力圖色階。',
+    'pal.intro': '來自 Quizzz 的 241 套配色，分為十二個系列：帳簿原有的 25 套（Tufte 風格書籍範本加上暖色預設方案），以及搖滾唱片、日本動畫、電影、文學、西方古典、文藝復興、中國古典、日本傳統、地域風情、遊戲與人物。其中 50 套是深色紙。整個帳簿會隨之重新著色 —— 包括分類顏色與熱力圖色階。',
+    'pal.all': '全部', 'pal.group': '系列',
+    'pal.g.ledger': '帳簿原色', 'pal.g.rock': '搖滾唱片', 'pal.g.anime': '日本動畫', 'pal.g.classical': '西方古典', 'pal.g.renaissance': '文藝復興', 'pal.g.film': '電影', 'pal.g.china': '中國古典', 'pal.g.japan': '日本傳統', 'pal.g.place': '地域風情', 'pal.g.book': '文學', 'pal.g.game': '遊戲', 'pal.g.people': '人物',
 
     'set.title': '設定', 'set.language': '介面語言',
     'set.languageHint': '僅改變介面語言。你自己寫的分類、項目與活動名稱保持原樣。',
@@ -571,7 +577,7 @@
     'pal.customIntro': '七つの色で配色ができます。紙、墨、そしてカテゴリ用の五色。ほかの色はすべてそこから導かれます。',
     'pal.contrastInk': '紙に対する墨', 'pal.contrastLow': '紙に近すぎて読めません',
     'pal.contrastOk': '良好', 'pal.untitled': 'わたしの配色',
-    'pal.source': '解説は Tufte 風書籍テンプレートより翻案。',
+    'pal.source': '配色と解説は Quizzz より。元の 25 配色の解説は Tufte 風書籍テンプレートより翻案。',
     'ask.deletePalette': '配色「{name}」を削除しますか？', 'msg.paletteSaved': '「{name}」を保存しました',
     'ui.hourUnit': '時間', 'ui.skip': '本文へスキップ', 'ui.views': 'ビュー', 'ui.range': '範囲',
     'ui.prevPeriod': '前の期間', 'ui.nextPeriod': '次の期間',
@@ -660,7 +666,9 @@
     'cat.remove': '{name} を削除', 'cat.colour': '色 {n}',
 
     'pal.title': '配色', 'pal.note': '{n} 種 · ホバーでプレビュー、クリックで確定',
-    'pal.intro': 'Tufte 風書籍テンプレートの 24 配色に、元のウォーム既定色を加えたもの。カテゴリの色もヒートマップの階調も含め、台帳全体が塗り替わります。',
+    'pal.intro': 'Quizzz の 241 配色を 12 のコレクションに収めています。台帳本来の 25 配色（Tufte 風書籍テンプレートとウォーム既定色）に、ロックのアルバム、アニメ、映画、文学、古典古代、ルネサンス、中国、日本、土地、ゲーム、人物が続きます。うち 50 配色は暗い紙です。カテゴリの色もヒートマップの階調も含め、台帳全体が塗り替わります。',
+    'pal.all': 'すべて', 'pal.group': 'コレクション',
+    'pal.g.ledger': 'オリジナル', 'pal.g.rock': 'ロックのアルバム', 'pal.g.anime': 'アニメ', 'pal.g.classical': '古典古代', 'pal.g.renaissance': 'ルネサンス', 'pal.g.film': '映画', 'pal.g.china': '中国の古典', 'pal.g.japan': '日本の伝統', 'pal.g.place': '土地', 'pal.g.book': '文学', 'pal.g.game': 'ゲーム', 'pal.g.people': '人物',
 
     'set.title': '設定', 'set.language': '表示言語',
     'set.languageHint': '変わるのは画面表示だけです。自分で付けたカテゴリ・項目・活動の名前はそのまま残ります。',
@@ -737,7 +745,7 @@
     'pal.customIntro': 'Siete colores forman una paleta: el papel, la tinta y cinco tonos para tus categorías. Todo lo demás se deriva de ellos.',
     'pal.contrastInk': 'Tinta sobre papel', 'pal.contrastLow': 'demasiado cerca del papel para leerse',
     'pal.contrastOk': 'bien', 'pal.untitled': 'Mi paleta',
-    'pal.source': 'Descripciones adaptadas de la plantilla de libro al estilo Tufte.',
+    'pal.source': 'Paletas y notas de Quizzz; las notas de las 25 originales, adaptadas de la plantilla de libro al estilo Tufte.',
     'ask.deletePalette': '¿Eliminar la paleta «{name}»?', 'msg.paletteSaved': '«{name}» guardada',
     'ui.hourUnit': 'h', 'ui.skip': 'Saltar al contenido', 'ui.views': 'Vistas', 'ui.range': 'Rango',
     'ui.prevPeriod': 'Periodo anterior', 'ui.nextPeriod': 'Periodo siguiente',
@@ -826,7 +834,9 @@
     'cat.remove': 'Quitar {name}', 'cat.colour': 'Color {n}',
 
     'pal.title': 'Paleta', 'pal.note': '{n} esquemas · pasa el ratón para ver, haz clic para fijar',
-    'pal.intro': 'Veinticuatro paletas de la plantilla de libro al estilo Tufte, más el cálido original. Todo el libro se vuelve a entintar, incluidos los colores de categoría y la escala del mapa de calor.',
+    'pal.intro': '241 paletas de Quizzz en doce colecciones: las 25 originales del libro (la plantilla de libro al estilo Tufte más el cálido por defecto) y después álbumes de rock, anime, cine, literatura, la Antigüedad clásica, el Renacimiento, China, Japón, lugares, videojuegos y personas. Cincuenta usan papel oscuro. Todo el libro se vuelve a entintar, incluidos los colores de categoría y la escala del mapa de calor.',
+    'pal.all': 'Todas', 'pal.group': 'Colección',
+    'pal.g.ledger': 'Originales', 'pal.g.rock': 'Álbumes de rock', 'pal.g.anime': 'Anime', 'pal.g.classical': 'Antigüedad clásica', 'pal.g.renaissance': 'Renacimiento', 'pal.g.film': 'Cine', 'pal.g.china': 'China clásica', 'pal.g.japan': 'Japón tradicional', 'pal.g.place': 'Lugares', 'pal.g.book': 'Literatura', 'pal.g.game': 'Videojuegos', 'pal.g.people': 'Personas',
 
     'set.title': 'Ajustes', 'set.language': 'Idioma',
     'set.languageHint': 'Cambia solo la interfaz. Los nombres de tus categorías, elementos y actividades quedan como los escribiste.',
@@ -903,7 +913,7 @@
     'pal.customIntro': 'Sieben Farben ergeben ein Schema: das Papier, die Tinte und fünf Töne für deine Kategorien. Alles Übrige wird daraus abgeleitet.',
     'pal.contrastInk': 'Tinte auf Papier', 'pal.contrastLow': 'zu nah am Papier, um lesbar zu sein',
     'pal.contrastOk': 'gut', 'pal.untitled': 'Mein Schema',
-    'pal.source': 'Beschreibungen nach der Buchvorlage im Tufte-Stil.',
+    'pal.source': 'Paletten und Notizen aus Quizzz; die Notizen der ursprünglichen 25 nach der Buchvorlage im Tufte-Stil.',
     'ask.deletePalette': 'Farbschema „{name}“ löschen?', 'msg.paletteSaved': '„{name}“ gesichert',
     'ui.hourUnit': 'Std.', 'ui.skip': 'Zum Inhalt springen', 'ui.views': 'Ansichten', 'ui.range': 'Zeitraum',
     'ui.prevPeriod': 'Vorheriger Zeitraum', 'ui.nextPeriod': 'Nächster Zeitraum',
@@ -992,7 +1002,9 @@
     'cat.remove': '{name} entfernen', 'cat.colour': 'Farbe {n}',
 
     'pal.title': 'Farbschema', 'pal.note': '{n} Schemata · zum Vorschauen darüberfahren, zum Übernehmen klicken',
-    'pal.intro': 'Vierundzwanzig Paletten aus der Buchvorlage im Tufte-Stil, dazu das ursprüngliche warme Schema. Das ganze Buch wird neu eingefärbt — samt Kategoriefarben und Heatmap-Skala.',
+    'pal.intro': '241 Paletten aus Quizzz in zwölf Sammlungen: die ursprünglichen 25 des Buchs (die Buchvorlage im Tufte-Stil plus das warme Standardschema), danach Rockalben, Anime, Film, Literatur, klassische Antike, Renaissance, China, Japan, Orte, Spiele und Menschen. Fünfzig davon haben dunkles Papier. Das ganze Buch wird neu eingefärbt — samt Kategoriefarben und Heatmap-Skala.',
+    'pal.all': 'Alle', 'pal.group': 'Sammlung',
+    'pal.g.ledger': 'Originale', 'pal.g.rock': 'Rockalben', 'pal.g.anime': 'Anime', 'pal.g.classical': 'Klassische Antike', 'pal.g.renaissance': 'Renaissance', 'pal.g.film': 'Film', 'pal.g.china': 'Klassisches China', 'pal.g.japan': 'Traditionelles Japan', 'pal.g.place': 'Orte', 'pal.g.book': 'Literatur', 'pal.g.game': 'Spiele', 'pal.g.people': 'Menschen',
 
     'set.title': 'Einstellungen', 'set.language': 'Sprache',
     'set.languageHint': 'Ändert nur die Oberfläche. Deine eigenen Namen für Kategorien, Gegenstände und Tätigkeiten bleiben, wie du sie geschrieben hast.',
@@ -1069,7 +1081,7 @@
     'pal.customIntro': 'Sept couleurs font une palette : le papier, l’encre et cinq teintes pour vos catégories. Tout le reste en dérive.',
     'pal.contrastInk': 'Encre sur papier', 'pal.contrastLow': 'trop proche du papier pour être lisible',
     'pal.contrastOk': 'bien', 'pal.untitled': 'Ma palette',
-    'pal.source': 'Descriptions adaptées du gabarit de livre à la Tufte.',
+    'pal.source': 'Palettes et notes issues de Quizzz ; les notes des 25 d’origine adaptées du gabarit de livre à la Tufte.',
     'ask.deletePalette': 'Supprimer la palette « {name} » ?', 'msg.paletteSaved': '« {name} » enregistrée',
     'ui.hourUnit': 'h', 'ui.skip': 'Aller au contenu', 'ui.views': 'Vues', 'ui.range': 'Période',
     'ui.prevPeriod': 'Période précédente', 'ui.nextPeriod': 'Période suivante',
@@ -1158,7 +1170,9 @@
     'cat.remove': 'Retirer {name}', 'cat.colour': 'Couleur {n}',
 
     'pal.title': 'Palette', 'pal.note': '{n} schémas · survolez pour prévisualiser, cliquez pour garder',
-    'pal.intro': 'Vingt-quatre palettes du modèle de livre à la Tufte, plus le chaud d’origine. Tout le registre se ré-encre — couleurs de catégorie et échelle de la carte de chaleur comprises.',
+    'pal.intro': '241 palettes de Quizzz en douze collections : les 25 d’origine du registre (le modèle de livre à la Tufte et le chaud par défaut), puis albums de rock, anime, cinéma, littérature, Antiquité classique, Renaissance, Chine, Japon, lieux, jeux et personnes. Cinquante sont sur papier sombre. Tout le registre se ré-encre — couleurs de catégorie et échelle de la carte de chaleur comprises.',
+    'pal.all': 'Toutes', 'pal.group': 'Collection',
+    'pal.g.ledger': 'Originales', 'pal.g.rock': 'Albums de rock', 'pal.g.anime': 'Anime', 'pal.g.classical': 'Antiquité classique', 'pal.g.renaissance': 'Renaissance', 'pal.g.film': 'Cinéma', 'pal.g.china': 'Chine classique', 'pal.g.japan': 'Japon traditionnel', 'pal.g.place': 'Lieux', 'pal.g.book': 'Littérature', 'pal.g.game': 'Jeux', 'pal.g.people': 'Personnes',
 
     'set.title': 'Réglages', 'set.language': 'Langue',
     'set.languageHint': 'Ne change que l’interface. Vos propres noms de catégories, d’éléments et d’activités restent tels quels.',
@@ -1235,7 +1249,7 @@
     'pal.customIntro': 'Septem colores rationem faciunt: charta, atramentum, et quinque colores generum. Cetera omnia inde derivantur.',
     'pal.contrastInk': 'Atramentum in charta', 'pal.contrastLow': 'chartae nimis simile ut legi possit',
     'pal.contrastOk': 'bene', 'pal.untitled': 'Ratio mea',
-    'pal.source': 'Descriptiones ex exemplari libri more Tufteano adaptatae.',
+    'pal.source': 'Rationes et notae ex Quizzz; notae XXV originalium ex exemplari libri more Tufteano adaptatae.',
     'ask.deletePalette': 'Rationem «{name}» delere?', 'msg.paletteSaved': '«{name}» servata',
     'ui.hourUnit': 'h', 'ui.skip': 'Ad contenta transilire', 'ui.views': 'Species', 'ui.range': 'Spatium',
     'ui.prevPeriod': 'Spatium prius', 'ui.nextPeriod': 'Spatium sequens',
@@ -1324,7 +1338,9 @@
     'cat.remove': '{name} removere', 'cat.colour': 'Color {n}',
 
     'pal.title': 'Colores', 'pal.note': 'rationes {n} · praetermitte ut videas, preme ut serves',
-    'pal.intro': 'Viginti quattuor rationes colorum ex exemplari libri more Tufteano, addita ratione calida originali. Totus codex denuo tingitur — etiam colores generum et gradus tabulae.',
+    'pal.intro': 'Rationes colorum CCXLI ex Quizzz, in duodecim collectiones digestae: XXV codicis originales (exemplar libri more Tufteano et ratio calida), deinde orbes musicae rock, anime, cinematographica, litterae, antiquitas classica, Renascentia, Sina, Iaponia, loca, ludi, homines. Quinquaginta in charta obscura. Totus codex denuo tingitur — etiam colores generum et gradus tabulae.',
+    'pal.all': 'Omnes', 'pal.group': 'Collectio',
+    'pal.g.ledger': 'Originales', 'pal.g.rock': 'Orbes musicae rock', 'pal.g.anime': 'Anime', 'pal.g.classical': 'Antiquitas classica', 'pal.g.renaissance': 'Renascentia', 'pal.g.film': 'Cinematographica', 'pal.g.china': 'Sina classica', 'pal.g.japan': 'Iaponia traditionalis', 'pal.g.place': 'Loca', 'pal.g.book': 'Litterae', 'pal.g.game': 'Ludi', 'pal.g.people': 'Homines',
 
     'set.title': 'Optiones', 'set.language': 'Lingua',
     'set.languageHint': 'Solam interfaciem mutat. Nomina generum, rerum et actionum tua sicut scripsisti manent.',

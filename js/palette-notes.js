@@ -4,9 +4,10 @@
  * Thomas Shang's Tufte-Style Book Template:
  *   https://github.com/Hatsuyuki017/Thomas-Tufte-Style-Book-Template
  *
- * One short paragraph per palette per language. A language that is missing an
- * entry falls back to English rather than showing nothing, so a new palette
- * only strictly needs its English note.
+ * One short paragraph per palette per language, for the ledger's original 25.
+ * Every other palette comes from Quizzz with its own note in English and
+ * Chinese, carried in palettes.js. Lookup order: this file in the reader's
+ * language, the palette's own note in that language, then English from either.
  */
 (function (window) {
   'use strict';
@@ -239,9 +240,16 @@
 
   window.PALETTE_NOTES = N;
 
+  function own(id) {
+    var list = window.PALETTES || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].note || {};
+    return {};
+  }
+
   /** The note for a palette in the current language, falling back to English. */
   window.paletteNote = function (id, lang) {
     lang = lang || (window.I18n ? window.I18n.current() : 'en');
-    return (N[lang] && N[lang][id]) || N.en[id] || '';
+    var o = own(id);
+    return (N[lang] && N[lang][id]) || o[lang] || N.en[id] || o.en || '';
   };
 })(window);

@@ -6,7 +6,7 @@
 年度热力图，还有按日、周、月、年或学期统计的时间消耗报告。
 
 两种运行方式：作为带桌面小组件和菜单栏读数的 **原生 macOS 应用**，或者作为完全不需要
-构建步骤的普通网页。八种界面语言、二十五套配色，以及为每种文字各备的字体方案。
+构建步骤的普通网页。八种界面语言、分为十二个系列的 241 套配色，以及为每种文字各备的字体方案。
 
 ---
 
@@ -110,7 +110,7 @@ python3 -m http.server 8000
 
 **分类** —— 上文的层级结构，每个分类、条目和活动都带有累计时长。
 
-**配色** —— 25 套方案。悬停即可预览整个应用，点击则确认。
+**配色** —— 241 套方案，分为十二个系列，网格上方的筛选行可以只看其中一个。悬停即可预览整个应用，点击则确认。
 
 ---
 
@@ -178,8 +178,20 @@ Lecture 和 Homework。**恢复预设** 会把当前语言的预设补进你已�
 
 ## 配色
 
-来自 Thomas Shang 的 Tufte 风格书籍模板的 24 套配色，加上原本的暖色默认方案，
-移植自 [26-Xi-quizbank](https://github.com/Hatsuyuki017/26-Xi-quizbank)。
+[Quizzz](https://github.com/Hatsuyuki017/Quizzz) 的完整配色组：241 套，分为十二个系列。
+
+| 系列 | 套数 | | 系列 | 套数 |
+|---|---:|---|---|---:|
+| 账簿原色 | 26 | | 电影 | 21 |
+| 摇滚唱片 | 24 | | 中国古典 | 10 |
+| 日本动画 | 30 | | 日本传统 | 10 |
+| 西方古典 | 10 | | 地域风情 | 10 |
+| 文艺复兴 | 10 | | 文学 | 30 |
+| 人物 | 50 | | 游戏 | 10 |
+
+「账簿原色」就是账簿最初的 25 套——Thomas Shang 的 Tufte 风格书籍模板的 24 套加上暖色默认
+方案——颜色一个都没有改，已保存的选择照常生效；另外还有 Quizzz 新增的一套深色「灯下」。
+其中 50 套是深色纸。界面语言为中文时，卡片显示每套配色的中文名。
 
 切换配色只是给 `<html>` 设置一个 `data-theme` 属性。每套配色只声明七个原始变量：
 
@@ -194,16 +206,20 @@ Lecture 和 Homework。**恢复预设** 会把当前语言的预设补进你已�
 其余所有颜色——各种底色、发丝线、热力图色阶、事件填充——都由这七个在 `css/app.css` 中
 用 `color-mix()` 推导而来。别处没有任何硬写死的色值，所以配色不可能只应用一半。
 
-要修改或新增配色，请编辑 `tools/gen_palettes.py` 中的 `RAW` 表并运行它；它会重新生成
-`css/themes.css` 和 `js/palettes.js`，并保证每套配色的墨色在自己的纸色上达到 7:1 对比度，
-每个分类色达到 3:1 的非文本下限。
+配色在 Quizzz 里制作，而不是在这里。`tools/gen_palettes.py` 读取保存在
+`tools/palettes/quizzz.json` 中的 Quizzz `js/palettes.js` 快照，重新生成 `css/themes.css` 和
+`js/palettes.js`。颜色与 Quizzz 发布的完全一致；Quizzz 已经让每个墨色与强调色相对其纸色推导出的
+底色达到对比度要求。
 
 ```sh
-python3 tools/gen_palettes.py    # 输出到 tools/out/，再覆盖到 css/ 与 js/
+python3 tools/gen_palettes.py                        # 从快照重新生成
+python3 tools/gen_palettes.py --refresh ../Quizzz    # 先重新抓取快照
 ```
 
+`--refresh` 还会用 `pip install opencc-python-reimplemented` 生成繁体中文的名称与小传。
+
 分类色只用作填充和线条，从不用作文字：一个事件色块是它分类色的淡淡一层底色，左侧有一道
-实色竖条，文字则用墨色。正是这一点让全部 25 套方案——包括那些张扬的——都保持可读。
+实色竖条，文字则用墨色。正是这一点让全部 241 套方案——包括那些张扬的——都保持可读。
 每张图表把颜色与文字标签成对呈现，也是同一个道理。
 
 ### 阅读某套配色
@@ -213,11 +229,11 @@ python3 tools/gen_palettes.py    # 输出到 tools/out/，再覆盖到 css/ 与 
 对比度。表格的行以 *你自己的* 分类命名，因此页面告诉你的是「哪一种颜色属于课程作业」，
 而不是「分类色 3」。
 
-这些描述改写自
+原有 25 套的描述改写自
 [Thomas Shang 的 Tufte 风格书籍模板](https://github.com/Hatsuyuki017/Thomas-Tufte-Style-Book-Template)
 中的「色彩哲学」与「设计逻辑」，并以全部八种界面语言写成——共 200 条，见
-[js/palette-notes.js](js/palette-notes.js)。某种语言若缺少某套配色的描述，会回退到英文，
-因此新增配色严格来说只需要写英文一条。
+[js/palette-notes.js](js/palette-notes.js)。其余配色都带着 Quizzz 为它写的小传，有英文、简体
+和繁体中文三种；页面上还会注明它所属的系列和出处。某种语言若缺少某套配色的描述，会回退到英文。
 
 ### 自己做一套
 
@@ -228,8 +244,8 @@ python3 tools/gen_palettes.py    # 输出到 tools/out/，再覆盖到 css/ 与 
 
 由于一套配色同时决定纸色，**深色配色会给你一个深色的应用**。推导出的各种底色平常是从
 纸色朝白色迈进；当纸色的亮度低于 0.15 时，它们改为朝相反方向迈进，于是面板是浮出背景
-而非陷进去。25 套内置配色都是浅色的——最深的「静静的顿河」为 0.196——所以既有的一切
-都不会改变。
+而非陷进去。内置的 50 套深色纸配色（从「阿基拉」到「银翼杀手」）在元数据里就标明了深色，
+同样按这种方式处理。
 
 ---
 
@@ -252,11 +268,12 @@ python3 tools/gen_palettes.py    # 输出到 tools/out/，再覆盖到 css/ 与 
 index.html        应用本体
 gadget.html       桌面小组件
 css/
-  themes.css      25 套配色 —— 每套七个原始变量
+  themes.css      241 套配色 —— 每套七个原始变量（生成）
   app.css         设计系统，所有颜色皆由推导得来
   gadget.css      小组件面板，用同一套变量
 js/
-  palettes.js     供选择器使用的配色元数据
+  palettes.js     配色的名称、系列与小传（生成）
+  palette-notes.js  原有 25 套的八语描述
   i18n.js         8 种语言、预设名称、日期与时长格式
   fonts.js        按文字划分的字体方案
   util.js         日期、时长、DOM 辅助
@@ -274,6 +291,7 @@ macos/
   make-icon.py    不依赖任何图像库绘制图标
 tools/
   gen_palettes.py 重新生成 themes.css 与 palettes.js
+  palettes/quizzz.json  Quizzz 配色快照
 ```
 
 普通脚本按顺序加载——没有模块，因此在 `file://` 下也能运行。
